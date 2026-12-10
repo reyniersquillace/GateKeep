@@ -80,8 +80,10 @@ def fit_centroid(header, cutout, cutout_data, xx, yy, sigma_maj_pix, sigma_min_p
     g_init.amplitude.bounds = (-50 * rms_jy, 100 * rms_jy)
     g_init.x_mean.bounds = (0, cutout_data.shape[1] - 1)               
     g_init.y_mean.bounds = (0, cutout_data.shape[0] - 1)
-    
-    if fix_position: 
+
+    if fix_position:
+        g_init.x_mean.value = cutout.input_position_cutout[0]
+        g_init.y_mean.value = cutout.input_position_cutout[1]
         g_init.x_mean.fixed = True
         g_init.y_mean.fixed = True
 
@@ -314,7 +316,8 @@ def main(root, pixel_x, pixel_y, plot_prof, plot_cutouts, psr_name, avg_image, f
         log.info(f'Bin {i:02d}: SNR = {flux[i] / flux_err[i]:.1f}')
 
     peak_bin = np.argmax(flux)
-    log.info(f'Mean flux density is {np.mean(flux)*1e6:.3f} +- {np.mean(flux_err * 1e6):.3f} uJy.')
+    mean_flux_err = np.sqrt(np.sum(flux_err**2)) / 16
+    log.info(f'Mean flux density is {np.mean(flux)*1e6:.3f} +- {mean_flux_err*1e6:.3f} uJy.')
     log.info(f'Peak flux density is {np.max(flux)*1e6:.3f} +- {flux_err[peak_bin]*1e6:.3f} uJy in bin {peak_bin}.')
     log.info(f'Best position is:')
     log.info(f'{coord_ra[peak_bin]:.6f}')
