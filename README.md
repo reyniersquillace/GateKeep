@@ -1,3 +1,9 @@
+# Dependencies
+<li>click (because I like it)</li>
+<li>astropy</li>
+<li><a href="https://github.com/demorest/sdmpy/tree/8c211b8c5e221c2dd2e6518c6fe1fbb32a1a65f8">sdmpy</a></li>
+<li>CASA</li>
+
 ### fit_flux_centroid.py</header>
 
 Takes gated FITS images and fits a flux centroid to them in two passes. The general algorithm is described in Main et al 2027 (submitted to ApJ). In short, it needs a guestimate of the source coordinates in pixels (sent in via `--x` and `--y` and does a small search in a box around those coordinates. In this first pass, it performs unforced photometry to get both S/N and a localization. Then it takes the bin with the highest S/N and uses those coordinates for forced photometry in a second iteration.
